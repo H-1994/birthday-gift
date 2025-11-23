@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>عيد ميلاد هايل 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin:0;
+      background:#000;
+      color:#ffd700;
+      font-family:'Cairo',sans-serif;
+      text-align:center;
+      overflow-y:auto;
+    }
+    @keyframes fadeIn {from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)}}
+    @keyframes heartbeat {0%{transform:scale(1)}50%{transform:scale(1.22)}100%{transform:scale(1)}}
+    @keyframes twinkle {from{opacity:0.35}to{opacity:1}}
+    @keyframes drift {from{transform:translateY(0)}to{transform:translateY(80px)}}
+    @keyframes fall {to{transform:translateY(100vh) rotate(360deg);opacity:0}}
+    @keyframes bounce {0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+    .moon{
+      position:fixed;top:20px;right:20px;
+      width:60px;height:60px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%,#ffd700,#b8860b);
+      box-shadow:0 0 14px rgba(255,215,0,0.6);
+    }
+    .star{position:absolute;width:12px;height:12px;background:#ffd700;
+      clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+      animation:twinkle 1s infinite alternate,drift 8s linear infinite;
+      filter:drop-shadow(0 0 6px rgba(255,215,0,0.55))}
+
+    h1.name{margin:80px auto 12px;font-size:2.4rem;font-weight:800;color:#ffd700;animation:fadeIn 1.2s ease both}
+
+    .gift-box{margin:8px auto 24px;width:84px;height:84px;position:relative;cursor:pointer;display:inline-block;transition:transform 0.3s ease}
+    .box{width:84px;height:64px;background:linear-gradient(180deg,#ffd700 0%,#e6c200 60%,#b8860b 100%);
+      border-radius:8px;position:absolute;bottom:0;left:0}
+    .lid{width:88px;height:26px;position:absolute;top:-2px;left:-2px;
+      background:linear-gradient(180deg,#eacb2a 0%,#ffd700 60%,#b8860b 100%);
+      border-radius:6px 6px 4px 4px;transform-origin:left bottom;transition:transform 600ms ease}
+    .ribbon-h,.ribbon-v{position:absolute;background:linear-gradient(180deg,#ff4a4a 0%,#c71b1b 80%);
+      transition:transform 800ms ease,opacity 600ms ease}
+    .ribbon-h{width:84px;height:10px;left:0;top:30px;border-radius:3}
+    .ribbon-v{width:10px;height:84px;left:37px;top:0;border-radius:3}
+    .gift-box.open .lid{transform:rotate(-22deg) translate(-6px,-8px)}
+    .gift-box.open .ribbon-h{transform:translateY(-24px) rotate(-90deg);opacity:0}
+    .gift-box.open .ribbon-v{transform:translateX(24px) rotate(90deg);opacity:0}
+
+    .line{font-size:1.15rem;color:#f5f5f5;margin:14px auto;line-height:1.9;opacity:0;animation:fadeIn 900ms ease forwards}
+
+    #loveBtn{margin:40px auto;padding:12px 22px;border:2px solid #ffd700;background:transparent;color:#ffd700;
+      font-size:1.1rem;border-radius:12px;cursor:pointer;transition:all 250ms ease;opacity:0;display:inline-block}
+    #loveBtn:hover{box-shadow:0 0 12px #ffd700,0 0 24px #ffd700;transform:scale(1.1)}
+    #loveBtn.heart{font-size:2rem;border:none;color:#e31b23;animation:heartbeat 1s infinite}
+
+    .confetti{position:fixed;width:10px;height:10px;background:gold;animation:fall 3s linear forwards;z-index:20;border-radius:50%}
+  </style>
+</head>
+<body>
+  <div class="moon"></div>
+  <div class="star" style="top:12%;left:18%"></div>
+  <div class="star" style="top:28%;left:75%"></div>
+  <div class="star" style="top:45%;left:8%"></div>
+  <div class="star" style="top:62%;left:54%"></div>
+  <div class="star" style="top:78%;left:30%"></div>
+  <div class="star" style="top:20%;left:40%"></div>
+  <div class="star" style="top:70%;left:82%"></div>
+
+  <h1 class="name">هايل</h1>
+
+  <div id="giftBox" class="gift-box">
+    <div class="lid"></div>
+    <div class="box"></div>
+    <div class="ribbon-h"></div>
+    <div class="ribbon-v"></div>
+  </div>
+
+  <section id="lines"></section>
+  <button id="loveBtn">من هلا إلى هايل</button>
+
+  <!-- أغنية عيد الميلاد -->
+  <audio id="birthdaySong" loop playsinline>
+    <source src="D:\Birthday\اغنية.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- الشعر -->
+  <audio id="poemAudio" loop>
+    <source src="D:\Birthday\شعر.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const birthdaySong = document.getElementById("birthdaySong");
+    const poemAudio = document.getElementById("poemAudio");
+    const giftBox = document.getElementById("giftBox");
+    const loveBtn = document.getElementById("loveBtn");
+    const linesContainer = document.getElementById("lines");
+
+    // نصوص الكلام
+    const linesText=[
+      "هايل… يا اسم بيحمل معنى، ويا روح بتحمل حضور 💫",
+      "في يوم ميلادك، ما بين الذهبي اللامع والأسود الفخم… بكتب لك كلام بيمشي على مهَل لأنه إلك أنت:",
+      "كل سنة وأنت بخير يا صاحب الذوق الرفيع… والفخامة الهادية اللي بتخلّي كل شي حواليك أحلى.",
+      "٣١ سنة من الإبداع… من الذكاء اللي بيبان بنظرة، ومن المواقف اللي بتضل عالقة بالذاكرة.",
+      "٣١ سنة من حضور مميز… وطاقة بتغيّر الجو بدون ما تحكي كلمة ✨",
+      "عيونك البنية… فيها دفء بعيد وحنين قريب، فيها صدق ما بتقلَّد، وفيها قصة بتنقرا من أول نظرة.",
+      "ضحكتك؟ لحظة سلام وسط كل الضجة… بتلمّع اليوم وبتترك أثر طيب 😊",
+      "وجودك بالدنيا إضافة… ووجودك بحياتي نعمة ما بتنقاس.",
+      "يا رب تكون سنتك الجديدة مليانة حب، ونجاح، وراحة قلب… وتوصل لكل أمنية خبّيتها بقلبك 🌟",
+      "كل عام وأنت هايل… بالاسم، وبالروح، وبالحضور اللي ما بينطفئ.",
+      "وكل سنة وفرحتك أكبر، وطريقك أوضح، وأمنياتك أقرب 🥳🎊"
+    ];
+
+    // عرض النصوص تدريجيًا مع تشغيل الأغنية
+    window.addEventListener('load', () => {
+      let delay = 0;
+      linesText.forEach((t, idx) => {
+        setTimeout(() => {
+          // تشغيل الأغنية إذا لم تكن شغالة
+          if (birthdaySong.paused) {
+            birthdaySong.play().catch(()=>console.log("التشغيل التلقائي محظور"));
+          }
+
+          const el = document.createElement("div");
+          el.className="line";
+          el.textContent = t;
+          linesContainer.appendChild(el);
+
+          if(idx === linesText.length-1){
+            loveBtn.style.animation="fadeIn 900ms ease forwards";
+          }
+        }, delay);
+        delay += 2200;
+      });
+    });
+
+    let isOpen = false;
+    giftBox.addEventListener("click", ()=>{
+      isOpen = !isOpen;
+      if(isOpen){
+        giftBox.classList.add("open");
+        giftBox.style.animation="bounce 0.6s";
+        setTimeout(()=>giftBox.style.animation="",600);
+
+        // توقف الأغنية وتشغيل الشعر بشكل متكرر
+        birthdaySong.pause();
+        birthdaySong.currentTime = 0;
+        poemAudio.currentTime = 0;
+        poemAudio.play();
+
+        launchConfetti(50);
+        playPopSound();
+      } else {
+        giftBox.classList.remove("open");
+
+        // توقف الشعر وتشغيل الأغنية
+        poemAudio.pause();
+        poemAudio.currentTime = 0;
+        birthdaySong.play();
+      }
+    });
+
+    loveBtn.addEventListener("click",()=>{
+      if(loveBtn.classList.contains("heart")){
+        loveBtn.classList.remove("heart");
+        loveBtn.textContent="من هلا إلى هايل";
+      }else{
+        loveBtn.classList.add("heart");
+        loveBtn.textContent="❤️";
+      }
+    });
+
+    function launchConfetti(count=24){
+      for(let i=0;i<count;i++){
+        const conf=document.createElement("div");
+        conf.className="confetti";
+        conf.style.left=Math.random()*window.innerWidth+"px";
+        conf.style.top="-12px";
+        conf.style.background=Math.random()>0.5?"gold":"#ffd700";
+        document.body.appendChild(conf);
+        setTimeout(()=>conf.remove(),3000);
+      }
+    }
+
+    function playPopSound(){
+      const audio=new Audio();
+      audio.src="https://www.soundjay.com/button/sounds/button-16.mp3";
+      audio.play();
+    }
+  </script>
+</body>
+</html>
